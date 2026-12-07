@@ -63,9 +63,91 @@ Fiber length	5–20 m
 <img width="518" height="469" alt="image" src="https://github.com/user-attachments/assets/cce70c57-34f5-4634-a90e-df47c4e45b62" />
 <img width="561" height="461" alt="image" src="https://github.com/user-attachments/assets/0f298da2-0dc1-43fd-bab6-0641a5210748" />
 
+## tabulation:
+<img width="1366" height="916" alt="image" src="https://github.com/user-attachments/assets/f620c0b7-3a05-44d3-b195-d6708930b05d" />
+
 ## Python Code
+```
+import numpy as np
+import matplotlib.pyplot as plt
+
+# Constants
+h = 6.626e-34
+c = 3e8
+lambda_s = 1550e-9
+nu = c / lambda_s
+
+# Parameters
+n_sp = 1.2
+B = 50e9
+Pin = 1e-6
+
+# Gain vs Pump Power
+pump_power = np.linspace(0.01, 0.2, 50)
+
+G_linear = 1 + 50 * (
+    pump_power / (pump_power + 0.05)
+)
+
+G_dB = 10 * np.log10(G_linear)
+
+# Gain Spectrum
+wavelength = np.linspace(1525, 1565, 100)
+
+G_spec = 30 * np.exp(
+    -((wavelength - 1535) / 10)**2
+)
+
+# Noise Figure
+F = 2 * n_sp * (G_linear - 1) / G_linear
+
+NF_dB = 10 * np.log10(F)
+
+# ASE Power
+P_ASE = (
+    2 * n_sp *
+    (G_linear - 1) *
+    h * nu * B
+)
+
+# Plot 1: Gain vs Pump Power
+plt.figure()
+plt.plot(pump_power, G_dB)
+
+plt.xlabel("Pump Power (W)")
+plt.ylabel("Gain (dB)")
+plt.title("Gain vs Pump Power")
+plt.grid()
+plt.show()
+
+# Plot 2: EDFA Gain Spectrum
+plt.figure()
+plt.plot(wavelength, G_spec)
+
+plt.xlabel("Wavelength (nm)")
+plt.ylabel("Gain (dB)")
+plt.title("EDFA Gain Spectrum")
+plt.grid()
+plt.show()
+
+# Plot 3: Noise Figure vs Gain
+plt.figure()
+plt.plot(G_dB, NF_dB)
+
+plt.xlabel("Gain (dB)")
+plt.ylabel("Noise Figure (dB)")
+plt.title("Noise Figure vs Gain")
+plt.grid()
+plt.show()
+```
 
 ## Output
+<img width="563" height="455" alt="image" src="https://github.com/user-attachments/assets/16003cc5-2ddb-4bca-9c98-63a43863d05c" />
+
+<img width="562" height="455" alt="image" src="https://github.com/user-attachments/assets/012a3c22-792b-4ee7-8e78-d33a9591207a" />
+
+<img width="576" height="455" alt="image" src="https://github.com/user-attachments/assets/748d353c-5269-44ce-9a5a-d35818f93191" />
 
 ## Result
 
+The EDFA performance was successfully analyzed using Python simulation. The amplifier gain and noise performance were studied, and the relationship between input power, output power, gain, and noise figure was observed.
